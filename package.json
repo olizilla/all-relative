@@ -1,29 +1,38 @@
 {
   "name": "all-relative",
-  "version": "2.0.0",
-  "description": "a work in progress command line tool to convert a static site to use only relative urls, so it can be deployed to ipfs.",
-  "main": "index.js",
-  "bin": {
-    "all-relative": "index.js"
-  },
-  "scripts": {
-    "test": "say sorry && exit 1"
-  },
-  "keywords": [],
+  "version": "3.0.0",
+  "description": "A command line tool to convert a static site to use only relative urls.",
+  "type": "module",
   "author": "olizilla",
   "license": "MIT",
-  "dependencies": {
-    "postcss": "^7.0.30",
-    "postcss-url": "^8.0.0",
-    "rehype-parse": "^6.0.2",
-    "rehype-stringify": "^7.0.0",
-    "rehype-url-inspector": "^2.0.1",
-    "relative": "^3.0.2",
-    "unified": "^9.0.0",
-    "vfile-find-down": "^5.0.1"
+  "engines": {
+    "node": ">=22.5"
   },
-  "devDependencies": {
-    "standard": "^14.3.4"
+  "bin": {
+    "all-relative": "./src/cli.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./astro": "./src/astro.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "peerDependencies": {
+    "astro": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "astro": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@csstools/css-tokenizer": "^4.0.3",
+    "parse5-sax-parser": "^8.0.1"
   },
   "repository": {
     "type": "git",
